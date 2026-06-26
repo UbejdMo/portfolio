@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ubejd Morina — Portfolio
 
-## Getting Started
+A minimalist, monochrome, type-led personal portfolio in the Emil Kowalski
+school — built with restraint and one or two details that surprise.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, TypeScript strict) — note: the spec asked for
+  Next 15; `create-next-app@latest` installs Next 16, which is strictly newer
+  and uses the same App Router.
+- **Tailwind CSS v4** (CSS-first `@theme` config)
+- **Framer Motion** for all motion
+- **next-themes** (dark by default) · **Sonner** toasts · **lucide-react** icons
+- **Geist Sans + Geist Mono** via `next/font` (the `geist` package)
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (TypeScript checked)
+npm run lint     # ESLint (zero warnings)
+npm run start    # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> The spec uses `pnpm`; `pnpm` isn't installed on this machine, so `npm` was
+> used. The scripts are identical — swap in `pnpm` if you prefer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All copy lives in [`lib/data.ts`](lib/data.ts) — projects, experience,
+education, certifications, skills, and contact details. Edit there; every page
+reads from it.
 
-## Learn More
+## PDFs (action needed)
 
-To learn more about Next.js, take a look at the following resources:
+`public/cv`, `public/certificates`, and `public/diploma` currently hold **valid
+but blank placeholder PDFs** so the links work out of the box. Replace each file
+with the real document, keeping the exact filename. The mapping from your
+uploaded source files is in [`public/README.md`](public/README.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`/` · `/about` · `/projects` · `/projects/[slug]` · `/experience` · `/contact`
 
-## Deploy on Vercel
+## Design notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pure grayscale (no accent color), a strict type scale, generous vertical rhythm,
+asymmetric layouts, a cursor spotlight on the hero, magnetic CTAs, scroll-reveal
+sections, an animated theme morph, a film-grain overlay, and a ⌘K command menu.
+All non-essential motion is disabled under `prefers-reduced-motion`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Update `SITE_URL` in [`app/layout.tsx`](app/layout.tsx) to your real domain so
+Open Graph / canonical URLs resolve correctly.
