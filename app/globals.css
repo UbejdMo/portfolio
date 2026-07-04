@@ -112,6 +112,18 @@
     border-radius: 4px;
   }
 
+  /* Clickables read as clickable (Tailwind v4 preflight resets to default) */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Remove the legacy 300ms tap delay on touch devices */
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
   /* Headings inherit tight tracking by default */
   h1,
   h2,
