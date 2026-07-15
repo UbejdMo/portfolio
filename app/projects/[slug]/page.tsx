@@ -75,19 +75,21 @@ export default async function ProjectPage({
         <Reveal delay={0.15}>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <span className="text-muted">{project.role}</span>
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-foreground"
-            >
-              <span className="link-underline">Live site</span>
-              <ArrowUpRight
-                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.75}
-                aria-hidden
-              />
-            </a>
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-foreground"
+              >
+                <span className="link-underline">Live site</span>
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+              </a>
+            )}
             <a
               href={project.github}
               target="_blank"
@@ -265,10 +267,10 @@ function BrowserFrame({
   url,
   children,
 }: {
-  url: string;
+  url?: string;
   children: React.ReactNode;
 }) {
-  const host = url.replace(/^https?:\/\//, "");
+  const host = url?.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <div className="overflow-hidden rounded-xl border border-border">
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
@@ -277,9 +279,11 @@ function BrowserFrame({
           <span className="size-2 rounded-full bg-foreground/15" />
           <span className="size-2 rounded-full bg-foreground/15" />
         </span>
-        <span className="ml-2 truncate rounded-md bg-hover px-2 py-0.5 font-mono text-[11px] text-faint">
-          {host}
-        </span>
+        {host && (
+          <span className="ml-2 truncate rounded-md bg-hover px-2 py-0.5 font-mono text-[11px] text-faint">
+            {host}
+          </span>
+        )}
       </div>
       <div className="aspect-[16/10]">{children}</div>
     </div>

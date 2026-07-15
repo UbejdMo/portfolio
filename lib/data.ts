@@ -73,7 +73,8 @@ export type Project = {
   description: string;
   tags: ProjectTag[];
   stack: string[];
-  live: string;
+  /** Live deployment URL. Omit to hide the Live link. */
+  live?: string;
   github: string;
   featured: boolean;
   /** Cover screenshot — cards + detail hero. Falls back to a generated visual. */
@@ -194,6 +195,46 @@ export const projects: Project[] = [
       "Shipping for a real client means clarity and reliability beat cleverness.",
       "Structuring a bilingual site so content stays in sync across languages.",
       "Keeping a marketing site genuinely fast on mid-range mobile hardware.",
+    ],
+  },
+  {
+    slug: "self-grade",
+    title: "SEW — School Self-Assessment System",
+    year: "2025",
+    role: "Team Lead · 5-person student team",
+    summary:
+      "Role-based school platform where students grade their own learning daily, teachers approve, and term grades compute automatically.",
+    description:
+      "A school management platform built around a self-assessment learning model — students rate their own understanding, teachers review and approve, and an automated engine turns daily grades into term results.",
+    tags: ["Full-Stack"],
+    stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+    live: "http://self-grade.byethost5.com",
+    github: "https://github.com/UbejdMo",
+    featured: false,
+    cover: "/projects/self-grade/login.jpg",
+    screens: [
+      "/projects/self-grade/student_module.jpg",
+      "/projects/self-grade/teacher_module.jpg",
+      "/projects/self-grade/admin_module.jpg",
+      "/projects/self-grade/parent_module.jpg",
+    ],
+    overview: [
+      "SEW lets primary-school students grade their own understanding on an A–E scale at the end of each lesson. Their teacher — who knows how each student actually performed — reviews the submissions and approves or corrects them with a drag-and-drop interface. Approved grades flow automatically through the system: daily grades average into monthly grades, monthly into semester grades, and the two semesters into a final yearly grade. Parents follow their child's progress in real time with read-only access.",
+      "I led the five-person student team and worked across every part of the system — the four role-based modules (administrator, teacher, student, parent), the automated grade engine with correct rounding, server-enforced school-hours access with live countdown and automatic logout, the bilingual Albanian/English interface, and the security layer: hashed passwords, CSRF protection, and prepared statements throughout.",
+    ],
+    features: [
+      "Four role-based modules — administrator, teacher, student, and parent",
+      "Drag-and-drop grade review and approval for teachers",
+      "Automated grade engine: daily → monthly → semester → annual, computed live",
+      "Server-enforced school-hours access with live countdown and auto-logout",
+      "Bilingual interface (Albanian / English) persisted across the session",
+      "Hashed passwords, CSRF protection, and prepared statements throughout",
+    ],
+    learned: [
+      "Leading a five-person team: splitting a system into modules people can own while keeping one consistent design language.",
+      "Grade math has real consequences — the averaging and rounding engine had to be verifiably correct, not just plausible.",
+      "Business rules like time-restricted access mean nothing unless the server enforces them; the client is just a courtesy.",
+      "Designing one product for four very different audiences, from an eight-year-old student to a school administrator.",
     ],
   },
 ];
